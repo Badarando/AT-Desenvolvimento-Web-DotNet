@@ -1,0 +1,88 @@
+﻿@page
+@model AgenciaTurismo.Pages.ViewNotesModel
+
+@{
+    ViewData["Title"] = "Anotações";
+}
+
+<h1>Sistema de anotações</h1>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label asp-for="Nota" class="form-label">
+            Nova anotação
+        </label>
+
+        <textarea asp-for="Nota"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Digite sua anotação..."></textarea>
+
+        <span asp-validation-for="Nota"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Salvar anotação
+    </button>
+
+    <a asp-page="/Index" class="btn btn-secondary">
+        Voltar
+    </a>
+
+</form>
+
+<hr />
+
+<h2>Arquivos disponíveis</h2>
+
+@if (Model.Arquivos.Count == 0)
+{
+    <p>Nenhuma anotação cadastrada.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Arquivo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var arquivo in Model.Arquivos)
+            {
+                <tr>
+                    <td>@arquivo</td>
+
+                    <td>
+                        <a asp-page="/ViewNotes"
+                           asp-route-arquivo="@arquivo"
+                           class="btn btn-info btn-sm">
+                            Visualizar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Model.Conteudo != null)
+{
+    <hr />
+
+    <h2>Conteúdo da anotação</h2>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h5>@Model.ArquivoSelecionado</h5>
+
+            <pre style="white-space: pre-wrap;">@Model.Conteudo</pre>
+
+        </div>
+    </div>
+}

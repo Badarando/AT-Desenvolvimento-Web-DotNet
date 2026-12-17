@@ -1,0 +1,70 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.CidadeDestinoPages.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes da cidade";
+}
+
+<h1>Detalhes da cidade</h1>
+
+<div class="card">
+    <div class="card-body">
+
+        <h3>@Model.CidadeDestino.Nome</h3>
+
+        <p>
+            <strong>Id:</strong>
+            @Model.CidadeDestino.Id
+        </p>
+
+        <p>
+            <strong>País:</strong>
+            @Model.CidadeDestino.PaisDestino.Nome
+        </p>
+
+        <h4>Pacotes turísticos associados</h4>
+
+        @if (Model.CidadeDestino.PacotesTuristicos.Count == 0)
+        {
+            <p>Nenhum pacote associado.</p>
+        }
+        else
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Pacote</th>
+                        <th>Data de início</th>
+                        <th>Preço da diária</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var pacote in Model.CidadeDestino.PacotesTuristicos)
+                    {
+                        <tr>
+                            <td>@pacote.Titulo</td>
+
+                            <td>@pacote.DataInicio.ToString("dd/MM/yyyy")</td>
+
+                            <td>R$ @pacote.Preco.ToString("F2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+    </div>
+</div>
+
+<br />
+
+<a asp-page="./Edit"
+   asp-route-id="@Model.CidadeDestino.Id"
+   class="btn btn-warning">
+    Editar
+</a>
+
+<a asp-page="./Index" class="btn btn-secondary">
+    Voltar
+</a>

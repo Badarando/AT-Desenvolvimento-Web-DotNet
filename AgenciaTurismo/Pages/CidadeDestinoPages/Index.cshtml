@@ -1,0 +1,85 @@
+@page
+@model AgenciaTurismo.Pages.CidadeDestinoPages.IndexModel
+
+@{
+    ViewData["Title"] = "Gerenciar cidades";
+}
+
+<h1>Gerenciar cidades de destino</h1>
+
+<p>Consulte e gerencie os destinos turísticos cadastrados.</p>
+
+<a asp-page="./Create" class="btn btn-success mb-3">
+    Cadastrar cidade
+</a>
+
+<a asp-page="/Index" class="btn btn-secondary mb-3">
+    Voltar
+</a>
+
+@if (Model.CidadeDestino.Count == 0)
+{
+    <div class="alert alert-info">
+        Nenhuma cidade cadastrada.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Cidade</th>
+                <th>País</th>
+                <th>Pacotes turísticos</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.CidadeDestino)
+            {
+                <tr>
+                    <td>@item.Nome</td>
+
+                    <td>@item.PaisDestino.Nome</td>
+
+                    <td>
+                        @if (item.PacotesTuristicos.Count == 0)
+                        {
+                            <span>Nenhum pacote associado</span>
+                        }
+                        else
+                        {
+                            @foreach (var pacote in item.PacotesTuristicos)
+                            {
+                                <span class="badge bg-primary">
+                                    @pacote.Titulo
+                                </span>
+                            }
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-page="./Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-page="./Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-info btn-sm">
+                            Detalhes
+                        </a>
+
+                        <a asp-page="./Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

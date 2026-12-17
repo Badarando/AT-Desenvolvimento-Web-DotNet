@@ -1,0 +1,11 @@
+# Banco de dados SQLite
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Logs
+logs.txt
+
+# Anotações de testes
+wwwroot/files/*.txt

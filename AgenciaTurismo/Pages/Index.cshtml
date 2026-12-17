@@ -1,0 +1,35 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Agência de Turismo";
+}
+
+<div class="text-center">
+
+    <h1>Agência de Turismo</h1>
+
+    <p>Sistema de gerenciamento de pacotes turísticos</p>
+
+    <a asp-page="/CalcularReserva" class="btn btn-primary">
+        Simular reserva
+    </a>
+    <a asp-page="/CreatePacoteTuristico"
+       class="btn btn-success">
+        Cadastrar pacote turístico
+    </a>
+    <a asp-page="/CreateReserva" class="btn btn-primary">
+        Cadastrar reserva
+    </a>
+    <a asp-page="/CreateCliente" class="btn btn-info">
+        Cadastrar cliente
+    </a>
+    <a asp-page="/ViewNotes" class="btn btn-dark">
+        Anotações
+    </a>
+    <a asp-page="/CidadeDestinoPages/Index"
+       class="btn btn-success">
+        Gerenciar cidades
+    </a>
+
+</div>

@@ -1,0 +1,92 @@
+﻿@page
+@model AgenciaTurismo.Pages.CalcularReservaModel
+
+@{
+    ViewData["Title"] = "Calcular reserva";
+}
+
+<h1>Simulação de reserva</h1>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label asp-for="Diarias" class="form-label">
+            Quantidade de diárias
+        </label>
+
+        <input asp-for="Diarias"
+               class="form-control" />
+
+        <span asp-validation-for="Diarias"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Preco" class="form-label">
+            Preço da diária
+        </label>
+
+        <input asp-for="Preco"
+               type="text"
+               inputmode="decimal"
+               class="form-control" />
+
+        <span asp-validation-for="Preco"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Calcular reserva
+    </button>
+
+</form>
+
+@if (Model.ValorTotal.HasValue)
+{
+    <div class="alert alert-success mt-4">
+
+        <h3>Resultado da simulação</h3>
+
+        <p>Quantidade de diárias: @Model.Diarias</p>
+
+        <p>Preço da diária: R$ @Model.Preco?.ToString("F2")</p>
+
+        <p>Desconto aplicado: 10%</p>
+
+        <p>
+            Diária com desconto:
+            R$ @Model.DiariaComDesconto?.ToString("F2")
+        </p>
+
+        <p>
+            Valor total:
+            R$ @Model.ValorTotal?.ToString("F2")
+        </p>
+
+        <strong>
+            Total com desconto:
+            R$ @Model.TotalComDesconto?.ToString("F2")
+        </strong>
+
+    </div>
+}
+
+<hr />
+
+<h3>Logs armazenados em memória</h3>
+
+@if (Model.Logs.Count == 0)
+{
+    <p>Nenhuma operação registrada.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var log in Model.Logs)
+        {
+            <li class="list-group-item">
+                @log
+            </li>
+        }
+    </ul>
+}

@@ -1,0 +1,104 @@
+﻿@page
+@model AgenciaTurismo.Pages.CreatePacoteTuristicoModel
+
+@{
+    ViewData["Title"] = "Cadastrar pacote turístico";
+}
+
+<h1>Cadastrar pacote turístico</h1>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label asp-for="Input.Titulo">
+            Nome do pacote
+        </label>
+
+        <input asp-for="Input.Titulo" class="form-control" />
+
+        <span asp-validation-for="Input.Titulo"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.DataInicio">
+            Data de início
+        </label>
+
+        <input asp-for="Input.DataInicio"
+               type="date"
+               class="form-control" />
+
+        <span asp-validation-for="Input.DataInicio"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.CapacidadeMaxima">
+            Capacidade máxima
+        </label>
+
+        <input asp-for="Input.CapacidadeMaxima"
+               class="form-control" />
+
+        <span asp-validation-for="Input.CapacidadeMaxima"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Preco">
+            Preço da diária
+        </label>
+
+        <input asp-for="Input.Preco"
+               type="text"
+               inputmode="decimal"
+               class="form-control" />
+
+        <span asp-validation-for="Input.Preco"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Cadastrar pacote
+    </button>
+
+    <a asp-page="/Index" class="btn btn-secondary">
+        Voltar
+    </a>
+
+</form>
+
+<hr />
+
+<h2>Pacotes cadastrados</h2>
+
+@if (Model.Pacotes.Count == 0)
+{
+    <p>Nenhum pacote cadastrado.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Data de início</th>
+                <th>Capacidade</th>
+                <th>Preço da diária</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var pacote in Model.Pacotes)
+            {
+                <tr>
+                    <td>@pacote.Titulo</td>
+                    <td>@pacote.DataInicio.ToString("dd/MM/yyyy")</td>
+                    <td>@pacote.CapacidadeMaxima</td>
+                    <td>R$ @pacote.Preco.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

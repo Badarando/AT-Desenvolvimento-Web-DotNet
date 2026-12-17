@@ -1,0 +1,100 @@
+﻿@page
+@model AgenciaTurismo.Pages.CreateReservaModel
+
+@{
+    ViewData["Title"] = "Cadastrar reserva";
+}
+
+<h1>Cadastrar reserva</h1>
+
+<form method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.NomeCliente">
+            Nome do cliente
+        </label>
+
+        <input asp-for="Input.NomeCliente"
+               class="form-control" />
+
+        <span asp-validation-for="Input.NomeCliente"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.EmailCliente">
+            E-mail
+        </label>
+
+        <input asp-for="Input.EmailCliente"
+               class="form-control" />
+
+        <span asp-validation-for="Input.EmailCliente"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.PacoteTuristicoId">
+            Pacote turístico
+        </label>
+
+        <select asp-for="Input.PacoteTuristicoId"
+                asp-items="Model.Pacotes"
+                class="form-select">
+
+            <option value="">Selecione um pacote</option>
+
+        </select>
+
+        <span asp-validation-for="Input.PacoteTuristicoId"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Cadastrar reserva
+    </button>
+
+    <a asp-page="/Index" class="btn btn-secondary">
+        Voltar
+    </a>
+
+</form>
+
+<hr />
+
+<h2>Reservas cadastradas</h2>
+
+@if (Model.Reservas.Count == 0)
+{
+    <p>Nenhuma reserva cadastrada.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Pacote</th>
+                <th>Data da viagem</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var reserva in Model.Reservas)
+            {
+                <tr>
+                    <td>@reserva.Cliente.Nome</td>
+
+                    <td>@reserva.PacoteTuristico.Titulo</td>
+
+                    <td>
+                        @reserva.DataReserva.ToString("dd/MM/yyyy")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

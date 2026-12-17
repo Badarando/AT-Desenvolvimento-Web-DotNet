@@ -1,0 +1,88 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.CidadeDestinoPages.EditModel
+
+@{
+    ViewData["Title"] = "Editar cidade";
+}
+
+<h1>Editar cidade de destino</h1>
+
+<hr />
+
+<div class="col-md-6">
+
+    <form method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Nome">Nome da cidade</label>
+
+            <input asp-for="Input.Nome"
+                   class="form-control" />
+
+            <span asp-validation-for="Input.Nome"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.PaisDestinoId">País</label>
+
+            <select asp-for="Input.PaisDestinoId"
+                    asp-items="Model.Paises"
+                    class="form-select">
+
+                <option value="">Selecione um país</option>
+
+            </select>
+
+            <span asp-validation-for="Input.PaisDestinoId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+
+            <h5>Pacotes turísticos associados</h5>
+
+            @foreach (var pacote in Model.Pacotes)
+            {
+                <div class="form-check">
+
+                    <input type="checkbox"
+                           class="form-check-input"
+                           name="Input.PacotesSelecionados"
+                           value="@pacote.Id"
+                           id="pacote_@pacote.Id"
+                           checked="@Model.Input.PacotesSelecionados.Contains(pacote.Id)" />
+
+                    <label class="form-check-label"
+                           for="pacote_@pacote.Id">
+
+                        @pacote.Titulo -
+                        R$ @pacote.Preco.ToString("F2")
+
+                    </label>
+
+                </div>
+            }
+
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Salvar alterações
+        </button>
+
+        <a asp-page="./Index" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
