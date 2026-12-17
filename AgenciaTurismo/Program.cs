@@ -15,9 +15,32 @@ namespace AgenciaTurismo
             // Add services to the container.
             builder.Services.AddRazorPages();
 
+            // Configuração do banco de dados e população inicial dos países
             builder.Services.AddDbContext<AgenciaTurismoContext>(options =>
-            options.UseSqlite(
-            builder.Configuration.GetConnectionString("DefaultConnection")));
+                options.UseSqlite(
+                    builder.Configuration.GetConnectionString("DefaultConnection"))
+                .UseSeeding((context, _) =>
+                {
+                    var paises = new[]
+                    {
+                         "Brasil",
+                         "Argentina",
+                         "Portugal",
+                         "Japão",
+                         "França"
+                    };
+
+                    foreach (var nome in paises)
+                    {
+                        if (!context.Set<PaisDestino>().Any(p => p.Nome == nome))
+                        {
+                            context.Set<PaisDestino>().Add(
+                                new PaisDestino { Nome = nome });
+                        }
+                    }
+
+                    context.SaveChanges();
+                }));
 
             builder.Services.AddSingleton<LogService>();
             builder.Services.AddScoped<TurismoService>();
