@@ -43,7 +43,6 @@ reservas e cidades de destino.
 
 - .NET 10 SDK
 - Visual Studio com suporte ao .NET 10
-- DB Browser for SQLite para inserção dos países de destino
 
 ### 2. Abrir o projeto
 
@@ -67,24 +66,22 @@ Update-Database
 O comando aplicará as migrations existentes e criará o banco
 de dados SQLite.
 
-### 4. Inserir os países de destino
+### 4. População automática do banco de dados
 
-Abra o arquivo `agenciaturismo.db` no DB Browser for SQLite.
+O projeto utiliza o método UseSeeding do Entity Framework Core
+para cadastrar automaticamente os países de destino durante
+a execução do comando Update-Database.
 
-Na aba Execute SQL, execute o seguinte comando uma única vez
-no banco recém-criado:
+Os seguintes países são cadastrados automaticamente:
 
-```sql
-INSERT INTO PaisesDestino (Nome)
-VALUES
-    ('Brasil'),
-    ('Argentina'),
-    ('Portugal'),
-    ('Japão'),
-    ('França');
-```
+- Brasil
+- Argentina
+- Portugal
+- Japão
+- França
 
-Salve as modificações clicando em Write Changes.
+O sistema verifica a existência de cada país antes da inserção,
+evitando registros duplicados.
 
 ### 5. Executar a aplicação
 
